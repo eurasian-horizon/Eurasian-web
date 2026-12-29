@@ -1,4 +1,4 @@
-import node from '@astrojs/node';
+import vercel from '@astrojs/vercel';
 import { defineConfig } from 'astro/config';
 import { defaultLocale, locales } from './src/i18n/locales.ts';
 import { liveOffers } from './src/integrations/live-offers.ts';
@@ -18,7 +18,7 @@ export default defineConfig({
   ...(site ? { site } : {}),
   // Every page is a static file except /enquiry, which receives the form.
   output: 'static',
-  adapter: node({ mode: 'standalone', bodySizeLimit: 64 * 1024 }),
+  adapter: vercel(),
   ...(fixtures ? { outDir: './dist-fixtures', cacheDir: './node_modules/.astro-fixtures' } : {}),
   trailingSlash: 'never',
   // Trust forwarded headers only for our own address, so the origin check and the
